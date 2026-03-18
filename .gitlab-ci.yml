@@ -1,14 +1,21 @@
 # This file is a template, and might need editing before it works on your project.
 # Full project: https://gitlab.com/pages/plain-html
+variables:
+  IMAGE_NAME: whoisgitesh/gitesh-public-docker
+  IMAGE_TAG: 1.0.0
 
-image: busybox
 
-pages:
+stages:
+  - deploy
+
+
+deploy_server:
   stage: deploy
+  before_script:
+    - chmod 400 $SSH_KEY
   script:
-    - echo "The site will be deployed to $CI_PAGES_URL"
-  artifacts:
-    paths:
-      - public
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY ec2-user@ec2-13-201-63-16.ap-south-1.compute.amazonaws.com"
+        docker login -u $REGISTRY_USER -p $REGISTRY_PASS &&
+        docker ps -aq | xargs -r docker stop | xargs docker  rm &&
+        docker run -p 5173:5173 $IMAGE_NAME:$IMAGE_TAG
+      
