@@ -14,7 +14,7 @@ deploy_server:
   before_script:
     - chmod 400 $SSH_KEY
   script:
-    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY ec2-user@ec2-13-201-63-16.ap-south-1.compute.amazonaws.com"
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY ec2-user@ec2-13-201-63-16.ap-south-1.compute.amazonaws.com
         docker login -u $REGISTRY_USER -p $REGISTRY_PASS &&
         docker ps -aq | xargs -r docker stop | xargs docker  rm &&
         docker run -p 5173:5173 $IMAGE_NAME:$IMAGE_TAG
